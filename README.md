@@ -11,7 +11,7 @@
     <img src="https://img.shields.io/github/v/release/PiDesign-314/MemoryClip?label=release" alt="Release"></a>
   <img src="https://img.shields.io/badge/Manifest-V3-0071e3" alt="Manifest V3">
   <img src="https://img.shields.io/badge/Edge-0.9.54-0071e3" alt="Edge version">
-  <img src="https://img.shields.io/badge/小米浏览器-0.9.50-34c759" alt="小米浏览器适配版">
+  <img src="https://img.shields.io/badge/浏览器扩展插件-0.9.50-34c759" alt="适配双端浏览器">
 </p>
 
 </div>
