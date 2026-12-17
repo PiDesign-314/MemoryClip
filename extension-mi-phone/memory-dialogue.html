@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>问一问 · 记忆夹</title>
+  <link rel="icon" type="image/png" sizes="16x16" href="icons/icon16.png">
+  <link rel="stylesheet" href="ui.css">
+  <link rel="stylesheet" href="memory-dialogue.css">
+  <link rel="stylesheet" href="memory-conversations.css">
+</head>
+<body>
+<div class="dialogue-shell" id="dialogue">
+  <header class="dialogue-top frosted-bar">
+    <div class="dialogue-tools">
+      <a id="back-detail" class="dialogue-tool" href="library.html" aria-label="返回记忆详情"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m11 5-7 7 7 7M4 12h16"/></svg></a>
+      <div class="dialogue-heading"><span class="dialogue-brand" id="dialogue-brand">记忆夹 AI</span><span class="dialogue-heading-scope">基于这条记忆回答</span></div>
+      <button type="button" id="dialogue-history" class="dialogue-tool" aria-label="历史对话" title="历史对话" aria-haspopup="dialog" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11a8 8 0 1 1 2.2 6.5M4 5v6h6m2-4v5l3 2"/></svg></button>
+      <button type="button" id="new-dialogue" class="dialogue-tool" aria-label="新对话" title="新对话" aria-haspopup="dialog" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 5H6a2 2 0 0 0-2 2v11a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2v-4m-9 2 1-4 7-7 3 3-7 7z"/></svg></button>
+    </div>
+  </header>
+  <main id="dialogue-main" class="dialogue-main">
+    <section id="dialogue-welcome" class="dialogue-welcome" hidden>
+      <header class="dialogue-hero">
+        <img class="dialogue-logo" src="icons/icon128.png" width="60" height="60" alt="">
+        <h1>问问这条记忆</h1>
+        <p id="dialogue-title"></p>
+      </header>
+      <div id="suggestions" class="suggestions" role="group" aria-label="建议问题"></div>
+      <button type="button" id="rotate-suggestions" class="text-button">换一换 <span aria-hidden="true">↻</span></button>
+    </section>
+    <p id="dialogue-status" class="dialogue-status" role="status">正在读取记忆…</p>
+    <div id="dialogue-log" class="dialogue-log" role="log" aria-label="对话记录"></div>
+  </main>
+  <footer class="dialogue-bottom" id="dialogue-bottom" hidden>
+    <form id="dialogue-form" class="dialogue-form">
+      <textarea id="dialogue-input" rows="1" maxlength="1800" aria-label="基于这条记忆提问" placeholder="基于这条记忆提问"></textarea>
+      <button type="submit" id="dialogue-send" aria-label="发送问题" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5m-5 5 5-5 5 5"/></svg></button>
+      <button type="button" id="dialogue-stop" aria-label="停止生成" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="7" width="10" height="10" rx="2"/></svg></button>
+    </form>
+  </footer>
+</div>
+<script src="shared.js"></script>
+<script src="memory-chat.js"></script>
+<script src="memory-conversations.js"></script>
+<script src="memory-dialogue.js"></script>
+</body>
+</html>

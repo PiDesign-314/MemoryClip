@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>记忆夹</title>
+  <link rel="icon" type="image/png" sizes="16x16" href="icons/icon16.png">
+  <link rel="stylesheet" href="ui.css">
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body class="popup-page">
+  <main class="popup-shell">
+    <div class="brand"><img class="brand-mark" src="icons/icon128.png" width="30" height="30" alt=""><span>记忆夹</span></div>
+    <p class="eyebrow">把重要的，留下来。</p>
+    <h1>记住这一刻。</h1>
+    <div class="current-page" id="current-page">正在读取当前网页…</div>
+    <div class="actions">
+      <button class="button primary" id="save-page" disabled>记住此页 <span aria-hidden="true">↗</span></button>
+      <button class="button secondary" id="save-region" disabled>保存部分内容</button>
+      <button class="button secondary recovery" id="refresh-page" hidden>刷新此页</button>
+    </div>
+    <p class="status" id="status" role="status" aria-live="polite"></p>
+    <div class="popup-footer"><button class="text-button" id="open-library">打开记忆夹 <span aria-hidden="true">→</span></button></div>
+  </main>
+  <script src="shared.js"></script>
+  <script src="sound.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>

@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>记忆夹 · AI 建议预览</title>
+  <link rel="icon" type="image/png" sizes="16x16" href="../extension/icons/icon16.png">
+  <link rel="stylesheet" href="../extension/ui.css">
+  <link rel="stylesheet" href="../extension/library.css">
+  <link rel="stylesheet" href="../extension/library-suggestions.css">
+</head>
+<body>
+  <header class="topbar frosted-bar"><div class="topbar-inner">
+    <div class="brand"><img class="brand-mark" src="../extension/icons/icon128.png" width="30" height="30" alt=""><span>记忆夹</span></div>
+    <div class="topbar-actions"><span class="topbar-note">预览 · 卡片动效</span></div>
+  </div></header>
+  <main class="library-shell">
+    <section class="hero home-hero">
+      <div class="home-head">
+        <div>
+          <h1>记忆夹</h1>
+          <p class="home-greeting" id="home-greeting">晚上好，从 53 条记忆里挑了几个可以接着聊的话题。</p>
+        </div>
+        <div class="home-actions">
+          <span class="home-suggestion-source" id="home-suggestion-source" data-source="ai">AI 挑选</span>
+          <button class="home-suggestion-refresh" id="home-suggestion-refresh" type="button" aria-label="换一组建议">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h11a4 4 0 0 1 4 4v1"/><path d="m7 4-3 3 3 3"/><path d="M20 17H9a4 4 0 0 1-4-4v-1"/><path d="m17 20 3-3-3-3"/></svg>
+            <span>换一组</span>
+          </button>
+        </div>
+      </div>
+      <div class="suggestion-stage" id="suggestion-stage" role="group" aria-label="AI 建议"></div>
+      <p class="home-suggestion-status" id="home-suggestion-status" role="status" aria-live="polite">点一张卡片，看看它会把问题交给「问一问」。</p>
+    </section>
+    <section class="collection-shelf" aria-labelledby="preview-shelf-title">
+      <header class="shelf-head">
+        <div class="shelf-title"><p class="eyebrow">COLLECTIONS</p><h2 id="preview-shelf-title">合集</h2><p class="shelf-summary">2 个合集 · 53 条记忆</p></div>
+        <div class="shelf-actions"><button type="button" class="button secondary">全部记忆</button><button type="button" class="button primary">＋ 新建合集</button></div>
+      </header>
+    </section>
+  </main>
+  <script src="../extension/memory-suggest.js"></script>
+  <script src="../extension/suggestion-fan.js"></script>
+  <script src="suggestions-preview.js"></script>
+</body>
+</html>

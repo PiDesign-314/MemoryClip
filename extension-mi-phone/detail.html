@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>记忆详情 · 记忆夹</title>
+  <link rel="icon" type="image/png" sizes="16x16" href="icons/icon16.png">
+  <link rel="stylesheet" href="ui.css">
+  <link rel="stylesheet" href="detail.css">
+  <link rel="stylesheet" href="memory-card.css">
+</head>
+<body>
+<header class="detail-topbar frosted-bar">
+  <nav class="detail-tools" aria-label="记忆操作">
+    <a class="detail-tool back-link" href="library.html" aria-label="返回记忆夹">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m11 5-7 7 7 7M4 12h16"/></svg>
+    </a>
+    <div class="detail-actions" id="detail-actions" hidden>
+      <a id="share-jump" class="detail-tool share-jump" aria-label="分享或导出记忆">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m8 10 8-4m-8 8 8 4"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="5" r="2.5"/><circle cx="18" cy="19" r="2.5"/></svg>
+      </a>
+      <details id="detail-menu" class="detail-menu">
+        <summary class="detail-tool" aria-label="更多选项"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="5" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="12" cy="19" r="1"/></svg></summary>
+        <div class="detail-menu-panel">
+          <button id="note-jump" type="button">添加备注</button>
+          <button id="open-collections" type="button">添加到合集</button>
+          <button id="delete-memory" class="delete-button" type="button">删除</button>
+        </div>
+      </details>
+    </div>
+  </nav>
+</header>
+<main class="detail-layout" id="detail-layout" hidden>
+  <section class="preview-panel" aria-label="内容预览">
+    <div class="preview-stage">
+      <div class="web-embed" id="web-embed" hidden>
+        <iframe id="web-embed-frame" title="网页内嵌预览" referrerpolicy="no-referrer" sandbox="allow-scripts allow-same-origin allow-forms allow-popups"></iframe>
+        <p id="web-embed-hint" class="web-embed-hint" hidden>如果网站无法内嵌，可切换到书签卡片。</p>
+      </div>
+      <button id="preview-enlarge" class="preview-enlarge" type="button" aria-label="放大保存的预览" hidden><img id="preview-image" alt="保存的预览" referrerpolicy="no-referrer"></button>
+      <div class="preview-empty" id="preview-empty" hidden>
+        <img id="preview-site-icon" alt="" width="32" height="32">
+        <strong id="preview-site-name"></strong>
+        <span id="preview-empty-label">暂时没有预览图</span>
+      </div>
+    </div>
+    <div class="preview-toolbar">
+      <a id="open-source" class="source-link" target="_blank" rel="noopener noreferrer" hidden><span id="open-source-label">打开原网页</span><span aria-hidden="true">↗</span></a>
+      <div class="preview-mode" id="preview-mode" role="group" aria-label="预览方式" hidden>
+        <button type="button" data-mode="embed" aria-pressed="false">网页内嵌</button>
+        <button type="button" data-mode="card" aria-pressed="true">书签卡片</button>
+      </div>
+    </div>
+  </section>
+  <article class="memory-article">
+    <h1 id="memory-title"></h1>
+    <div class="memory-meta"><span class="site-chip"><img id="source-logo" alt="" width="20" height="20" referrerpolicy="no-referrer"><span id="memory-site"></span></span><time id="memory-time"></time></div>
+    <div id="collection-tags" class="collection-tags" hidden></div>
+    <section class="article-section summary-area" aria-labelledby="summary-title">
+      <div class="section-heading">
+        <h2 id="summary-title"><img src="icons/icon48.png" alt="" width="24" height="24"><span id="summary-label">模型整理</span></h2>
+        <button id="analyze-memory" type="button" class="text-button" hidden>生成摘要</button>
+      </div>
+      <p id="analysis-context" class="analysis-context" hidden></p>
+      <p class="memory-summary" id="memory-summary" hidden></p>
+      <div id="summary-sections"></div>
+      <div id="memory-points-group" hidden><h3 class="point-heading">关键要点</h3><ul id="memory-points" class="memory-points"></ul></div>
+      <div id="memory-tags" class="memory-tags"></div>
+      <p id="ai-status" class="inline-status" role="status"></p>
+    </section>
+    <section class="article-section note-area" id="note-area" aria-labelledby="note-title">
+      <div class="section-heading"><h2 id="note-title">备注</h2><span id="note-count" class="small-label">0 / 2000</span></div>
+      <label class="sr-only" for="memory-note">为这条记忆添加备注</label>
+      <textarea id="memory-note" rows="3" maxlength="2000" placeholder="为这条记忆添加备注"></textarea>
+      <div class="note-actions"><p id="note-status" class="inline-status" role="status"></p><button id="save-note" class="button secondary" type="button">保存备注</button></div>
+    </section>
+    <section class="article-section" id="related-section" aria-labelledby="related-title" hidden>
+      <div class="section-heading"><h2 id="related-title">相关记忆</h2></div>
+      <div id="related-list" class="related-list"></div>
+    </section>
+  </article>
+</main>
+<div id="page-error" class="page-error" role="status">正在打开记忆…</div>
+<a id="ask-memory" class="ask-memory" hidden><img src="icons/icon48.png" width="24" height="24" alt="">问一问</a>
+<dialog id="preview-dialog">
+  <div class="dialog-heading"><strong id="preview-dialog-kind">保存的预览</strong><button id="close-preview" type="button" aria-label="关闭预览">×</button></div>
+  <img id="large-preview" alt="放大的内容预览" referrerpolicy="no-referrer">
+</dialog>
+<dialog id="collection-dialog" class="detail-collection-dialog" aria-labelledby="collection-title">
+  <div class="dialog-heading"><h2 id="collection-title">添加到合集</h2><button id="close-collections" type="button" aria-label="关闭合集选择">×</button></div>
+  <label for="collection-select" class="sr-only">选择合集</label>
+  <select id="collection-select"></select>
+  <p id="collection-status" class="inline-status" role="status"></p>
+  <a id="no-collections" class="source-link" href="library.html" hidden>前往记忆夹新建合集 ↗</a>
+</dialog>
+<script src="shared.js"></script>
+<script src="detail-model.js"></script>
+<script src="memory-card.js"></script>
+<script src="memory-text.js"></script>
+<script src="detail.js"></script>
+</body>
+</html>

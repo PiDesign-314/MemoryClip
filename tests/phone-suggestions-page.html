@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>记忆夹 · 手机首页建议</title>
+  <link rel="icon" type="image/png" sizes="16x16" href="../extension-mi-phone/icons/icon16.png">
+  <link rel="stylesheet" href="../extension-mi-phone/ui.css">
+  <link rel="stylesheet" href="../extension-mi-phone/library.css">
+  <link rel="stylesheet" href="../extension-mi-phone/library-suggestions.css">
+</head>
+<body>
+  <header class="topbar frosted-bar"><div class="topbar-inner">
+    <div class="brand"><img class="brand-mark" src="../extension-mi-phone/icons/icon128.png" width="30" height="30" alt="记忆夹"></div>
+    <div class="topbar-actions"><span class="topbar-note">手机预览</span></div>
+  </div></header>
+  <main class="library-shell">
+    <header class="library-heading">
+      <div class="home-head">
+        <div>
+          <h1 tabindex="-1">记忆夹</h1>
+          <p class="home-greeting" id="home-greeting">正在整理你的记忆…</p>
+        </div>
+        <div class="home-actions">
+          <span class="home-suggestion-source" id="home-suggestion-source" data-source="loading" hidden>正在挑选</span>
+          <button class="home-suggestion-refresh" id="home-suggestion-refresh" type="button" aria-label="换一组建议">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h11a4 4 0 0 1 4 4v1"/><path d="m7 4-3 3 3 3"/><path d="M20 17H9a4 4 0 0 1-4-4v-1"/><path d="m17 20 3-3-3-3"/></svg>
+            <span>换一组</span>
+          </button>
+        </div>
+      </div>
+      <div class="suggestion-stage" id="suggestion-stage" role="group" aria-label="AI 建议"></div>
+      <p class="home-suggestion-status" id="home-suggestion-status" role="status" aria-live="polite" hidden></p>
+    </header>
+    <section class="collection-shelf">
+      <header class="section-heading"><h2>合集</h2><button type="button" class="text-button">查看全部 ›</button></header>
+      <div class="collection-grid">
+        <div class="collection-card"><span class="collection-copy"><strong>设计参考</strong><small>2 条记忆</small></span><span class="collection-preview collection-preview-folder"></span></div>
+        <div class="collection-card"><span class="collection-copy"><strong>长沙旅游</strong><small>3 条记忆</small></span><span class="collection-preview collection-preview-folder"></span></div>
+      </div>
+    </section>
+  </main>
+  <script src="suggestions-page-mock.js"></script>
+  <script src="../extension-mi-phone/shared.js"></script>
+  <script src="../extension-mi-phone/memory-suggest.js"></script>
+  <script src="../extension-mi-phone/suggestion-fan.js"></script>
+  <script src="../extension-mi-phone/library-suggestions.js"></script>
+  <script src="suggestions-page.js"></script>
+</body>
+</html>

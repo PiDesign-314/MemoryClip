@@ -1,0 +1,242 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>设置 · 记忆夹</title><link rel="icon" type="image/png" sizes="16x16" href="icons/icon16.png"><link rel="stylesheet" href="ui.css"><link rel="stylesheet" href="settings.css">
+</head><body>
+  <header class="settings-header frosted-bar"><div class="settings-header-inner">
+    <a class="brand" href="library.html"><img class="brand-mark" src="icons/icon128.png" width="30" height="30" alt=""><span>记忆夹</span></a>
+    <a class="back-link" href="library.html">← 返回记忆夹</a>
+  </div></header>
+  <main class="settings-shell">
+    <div class="settings-intro"><p class="eyebrow">MAKE IT YOURS</p><h1>设置</h1><p>管理收藏、数据、外观与模型。</p></div>
+    <div class="settings-layout">
+      <nav class="settings-nav" aria-label="设置分类">
+        <ul class="settings-nav-list">
+          <li><a class="settings-nav-item" href="#data" data-nav="data"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="5.5" rx="7" ry="3"/><path d="M5 5.5v6c0 1.66 3.13 3 7 3s7-1.34 7-3v-6"/><path d="M5 11.5v6c0 1.66 3.13 3 7 3s7-1.34 7-3v-6"/></svg><span>数据与备份</span><span class="settings-nav-chevron" aria-hidden="true">›</span></a></li>
+          <li><a class="settings-nav-item" href="#favorite" data-nav="favorite"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.5 4.5h11a1 1 0 0 1 1 1V20l-6.5-4-6.5 4V5.5a1 1 0 0 1 1-1Z"/></svg><span>收藏</span><span class="settings-nav-chevron" aria-hidden="true">›</span></a></li>
+          <li><a class="settings-nav-item" href="#sites" data-nav="sites"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><ellipse cx="12" cy="12" rx="3.6" ry="8.5"/><path d="M3.5 12h17"/></svg><span>自动收藏</span><span class="settings-nav-chevron" aria-hidden="true">›</span></a></li>
+          <li><a class="settings-nav-item" href="#sound" data-nav="sound"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5h3.2L12 5.4v13.2L7.2 14.5H4z"/><path d="M15.6 9.2a4 4 0 0 1 0 5.6"/><path d="M18.2 6.6a7.6 7.6 0 0 1 0 10.8"/></svg><span>音效</span><span class="settings-nav-chevron" aria-hidden="true">›</span></a></li>
+          <li><a class="settings-nav-item" href="#model" data-nav="model"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.6c.55 3.9 3.5 6.85 7.4 7.4-3.9.55-6.85 3.5-7.4 7.4-.55-3.9-3.5-6.85-7.4-7.4 3.9-.55 6.85-3.5 7.4-7.4Z"/><path d="M18.6 16.4c.22 1.5 1.36 2.64 2.86 2.86-1.5.22-2.64 1.36-2.86 2.86-.22-1.5-1.36-2.64-2.86-2.86 1.5-.22 2.64-1.36 2.86-2.86Z"/></svg><span>模型</span><span class="settings-nav-chevron" aria-hidden="true">›</span></a></li>
+          <li><a class="settings-nav-item" href="#shortcuts" data-nav="shortcuts"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="18" height="12" rx="3"/><path d="M7 10h.01M11 10h.01M15 10h.01M18 10h.01M7 14h10"/></svg><span>快捷键</span><span class="settings-nav-chevron" aria-hidden="true">›</span></a></li>
+          <li><a class="settings-nav-item" href="#appearance" data-nav="appearance"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h8M16 7h4M4 12h2M10 12h10M4 17h10M18 17h2"/><circle cx="14" cy="7" r="2"/><circle cx="8" cy="12" r="2"/><circle cx="16" cy="17" r="2"/></svg><span>外观</span><span class="settings-nav-chevron" aria-hidden="true">›</span></a></li>
+        </ul>
+      </nav>
+
+      <div class="settings-panels">
+        <section class="settings-panel" data-panel="data" aria-labelledby="panel-data-title" hidden>
+          <a class="panel-back" href="#" data-back>← 设置</a>
+          <header class="panel-head"><h2 id="panel-data-title" tabindex="-1">数据与备份</h2><p>记忆保存在当前浏览器。通过备份文件迁移到另一台设备，无需账号，也不上传云端。</p></header>
+          <section class="settings-group" aria-labelledby="group-local">
+            <h3 id="group-local">本地数据</h3>
+            <div class="group-card"><p id="storage-usage" class="storage-usage" role="status">正在读取本地数据…</p></div>
+          </section>
+          <section class="settings-group" aria-labelledby="group-folder">
+            <h4 class="settings-subhead" id="group-folder">数据存储路径</h4>
+            <div class="group-card">
+              <div class="setting-row folder-row">
+                <div class="row-copy"><span class="row-label" id="folder-label">记忆保存位置</span><p class="row-hint">新记忆和截图会自动写入这里。</p></div>
+                <div class="folder-target"><span id="folder-path" class="folder-path" aria-labelledby="folder-label">浏览器本地存储</span><button id="folder-connect" type="button" class="button secondary">选择文件夹</button></div>
+              </div>
+              <p id="folder-status" class="settings-status" role="status" aria-live="polite"></p>
+            </div>
+          </section>
+          <section class="settings-group" aria-label="备份与迁移">
+            <section class="settings-subgroup" aria-labelledby="group-export">
+              <h4 class="settings-subhead" id="group-export">导出记忆</h4>
+              <div class="group-card">
+                <div class="setting-row"><div class="row-copy"><label class="row-label" for="backup-encrypted">为备份设置密码</label><p class="row-hint" id="backup-encrypted-hint">开启后，导出的文件需输入密码才能打开；关闭后任何拿到文件的人都能读取。</p></div><span class="switch"><input id="backup-encrypted" type="checkbox" aria-describedby="backup-encrypted-hint" checked></span></div>
+                <div class="setting-block">
+                  <input id="backup-password" type="password" autocomplete="off" aria-label="备份密码" placeholder="至少 8 位；密码无法找回，请妥善保存">
+                </div>
+                <div class="setting-actions"><button id="export-backup" type="button" class="button primary" disabled>导出全部记忆</button></div>
+                <p id="export-status" class="settings-status" role="status" aria-live="polite"></p>
+                <div class="setting-block" id="backup-text-label" hidden>
+                  <label class="block-label" for="backup-text">备份文本（下载不可用时复制并保存为 .json）</label>
+                  <textarea id="backup-text" rows="5" readonly></textarea>
+                </div>
+              </div>
+            </section>
+            <section class="settings-subgroup" aria-labelledby="group-import">
+              <h4 class="settings-subhead" id="group-import">导入记忆</h4>
+              <div class="group-card">
+                <div class="setting-block">
+                  <label class="block-label" for="backup-file">选择备份文件（.json）</label>
+                  <input id="backup-file" type="file" accept=".json,application/json">
+                  <p class="row-hint">选择后自动校验并合并；备份带密码时会先请你输入密码。重复项保留本机正文与备注，并合并合集。</p>
+                </div>
+                <p id="import-status" class="settings-status" role="status" aria-live="polite"></p>
+              </div>
+            </section>
+            <dialog id="import-dialog" class="settings-dialog" aria-labelledby="import-dialog-title">
+              <form id="import-dialog-form">
+                <h2 id="import-dialog-title">备份已加密</h2>
+                <p class="settings-dialog-note">输入导出这份备份时设置的密码，验证后立即合并。</p>
+                <input id="import-password" type="password" autocomplete="off" aria-label="备份密码" placeholder="备份密码">
+                <p id="import-dialog-error" class="settings-dialog-error" role="alert"></p>
+                <div class="settings-dialog-actions"><button id="import-dialog-cancel" type="button" class="button secondary">取消</button><button id="import-dialog-submit" type="submit" class="button primary">继续导入</button></div>
+              </form>
+            </dialog>
+            <dialog id="folder-dialog" class="settings-dialog" aria-labelledby="folder-dialog-title">
+              <form id="folder-dialog-form">
+                <h2 id="folder-dialog-title">文件夹里已有记忆</h2>
+                <p class="settings-dialog-note" id="folder-dialog-note"></p>
+                <div class="settings-dialog-actions"><button id="folder-dialog-cancel" type="button" class="button secondary">取消</button><button id="folder-dialog-use" type="button" class="button primary">用文件夹的内容</button></div>
+              </form>
+            </dialog>
+          </section>
+          <section class="settings-group" aria-labelledby="group-maintain">
+            <h3 id="group-maintain">维护</h3>
+            <div class="group-card">
+              <p class="row-note">旧版页面记忆保存的是整页截图。更新后会改为网页自身的封面并重新压缩；区域截图保持不变。需要保持此页打开，网页较多时需要几分钟。</p>
+              <div class="setting-actions"><button id="refresh-previews" type="button" class="button secondary">更新已有记忆的预览</button></div>
+              <p id="preview-refresh-status" class="settings-status" role="status" aria-live="polite"></p>
+            </div>
+          </section>
+        </section>
+
+        <section class="settings-panel" data-panel="favorite" aria-labelledby="panel-favorite-title" hidden>
+          <a class="panel-back" href="#" data-back>← 设置</a>
+          <header class="panel-head"><h2 id="panel-favorite-title" tabindex="-1">收藏</h2><p>收藏时自动生成图片预览，无需手动设置。</p></header>
+          <form id="favorite-form">
+            <section class="settings-group" aria-labelledby="group-favorite-behavior">
+              <h3 id="group-favorite-behavior">收藏行为</h3>
+              <div class="group-card">
+                <div class="setting-row"><div class="row-copy"><label class="row-label" for="sync-uncollect">取消收藏时同步移除记忆</label><p class="row-hint" id="uncollect-explain">开启后，网页记忆与备注会随该网站的取消收藏一并移除。区域片段会保留；不回溯历史操作。此选项默认关闭。</p></div><span class="switch"><input id="sync-uncollect" type="checkbox" aria-describedby="uncollect-explain"></span></div>
+              </div>
+            </section>
+            <section class="settings-group" aria-labelledby="group-favorite-preview">
+              <h3 id="group-favorite-preview">预览</h3>
+              <div class="group-card">
+                <div class="setting-row"><div class="row-copy"><label class="row-label" for="embed-preview">默认内嵌显示网页预览</label><p class="row-hint">详情页会直接加载原网页，可滚动、播放和交互；站点禁止内嵌或需要登录时可能空白，可在详情页切换为书签卡片。查看记忆时会联网。</p></div><span class="switch"><input id="embed-preview" type="checkbox" checked></span></div>
+                <div class="setting-row"><div class="row-copy"><label class="row-label" for="auto-cover">自动补全列表封面</label><p class="row-hint">列表只对可见且没有封面的记忆读取一次原网页封面；失败时保留书签占位。此选项会联网。</p></div><span class="switch"><input id="auto-cover" type="checkbox" checked></span></div>
+              </div>
+            </section>
+            <p id="favorite-status" class="settings-status" role="status" aria-live="polite"></p>
+            <div class="panel-actions"><button class="button primary" id="save-favorite" type="submit">保存</button></div>
+          </form>
+        </section>
+
+        <section class="settings-panel" data-panel="sites" aria-labelledby="panel-sites-title" hidden>
+          <a class="panel-back" href="#" data-back>← 设置</a>
+          <header class="panel-head"><h2 id="panel-sites-title" tabindex="-1">自动收藏</h2><p>收藏内容时，自动记忆。关闭后的网站仍可用“记住此页”手动保存。</p></header>
+          <section class="settings-group" aria-labelledby="group-presets">
+            <h3 id="group-presets">热门网站</h3>
+            <div class="group-card"><ul id="preset-sites" class="site-presets" aria-label="热门网站"></ul></div>
+          </section>
+          <section class="settings-group" id="custom-group" aria-labelledby="custom-title" hidden>
+            <h3 id="custom-title" hidden>关闭自动收藏的网站</h3>
+            <div class="group-card"><ul id="custom-sites" class="site-custom" aria-label="已关闭自动收藏的网站"></ul></div>
+          </section>
+          <section class="settings-group" aria-labelledby="group-add-site">
+            <h3 id="group-add-site">添加网站</h3>
+            <div class="group-card">
+              <div class="setting-block">
+                <label class="block-label" for="site-input">添加其他网站</label>
+                <input id="site-input" type="text" inputmode="url" enterkeyhint="done" placeholder="example.com" autocomplete="off" aria-describedby="site-error">
+              </div>
+              <div class="setting-actions"><button id="add-site" type="button" class="button secondary">关闭此网站的自动收藏</button></div>
+              <p id="site-error" class="settings-status error" role="alert" hidden></p>
+              <p id="sites-status" class="settings-status" role="status" aria-live="polite"></p>
+            </div>
+          </section>
+        </section>
+
+        <section class="settings-panel" data-panel="sound" aria-labelledby="panel-sound-title" hidden>
+          <a class="panel-back" href="#" data-back>← 设置</a>
+          <header class="panel-head"><h2 id="panel-sound-title" tabindex="-1">音效</h2><p>新记忆保存成功时播放，适用于手动保存、网站收藏和快捷键。设置作用于本浏览器内所有匹配网站。</p></header>
+          <form id="sound-form">
+            <section class="settings-group" aria-labelledby="group-sound-switch">
+              <h3 id="group-sound-switch">播放</h3>
+              <div class="group-card">
+                <div class="setting-row"><div class="row-copy"><label class="row-label" for="sound-enabled">播放提示音</label></div><span class="switch"><input id="sound-enabled" type="checkbox" checked></span></div>
+              </div>
+            </section>
+            <section class="settings-group" aria-labelledby="group-sound-pick">
+              <h3 id="group-sound-pick">提示音</h3>
+              <div class="group-card">
+                <fieldset class="sound-options"><legend class="sr-only">提示音</legend>
+                  <div class="sound-option"><label class="sound-select"><input type="radio" name="sound" value="shutter" checked><span class="sound-copy"><strong>卡擦</strong><small>清脆落定，记住这一刻。</small></span></label><button class="preview-button" type="button" data-preview="shutter" aria-label="试听卡擦">试听</button></div>
+                  <div class="sound-option"><label class="sound-select"><input type="radio" name="sound" value="bottle"><span class="sound-copy"><strong>开瓶</strong><small>轻轻开启，一点小庆祝。</small></span></label><button class="preview-button" type="button" data-preview="bottle" aria-label="试听开瓶">试听</button></div>
+                </fieldset>
+                <div class="setting-row volume-row"><div class="row-copy"><div class="volume-heading"><label for="sound-volume">音量</label><output id="volume-value" for="sound-volume">60%</output></div><input id="sound-volume" type="range" min="0" max="100" step="5" value="60"></div></div>
+              </div>
+            </section>
+            <p class="row-note">网页静音或浏览器限制播放时，视觉提示仍会保留。</p>
+            <p id="sound-status" class="settings-status" role="status" aria-live="polite"></p>
+            <div class="panel-actions"><button class="button primary" id="save-sound" type="submit">保存</button></div>
+          </form>
+        </section>
+
+        <section class="settings-panel" data-panel="model" aria-labelledby="panel-model-title" hidden>
+          <a class="panel-back" href="#" data-back>← 设置</a>
+          <header class="panel-head"><h2 id="panel-model-title" tabindex="-1">模型</h2><p>填入各提供商的 API 密钥即可使用其模型。</p></header>
+          <section class="settings-group" aria-labelledby="group-model-providers">
+            <h3 id="group-model-providers" class="sr-only">模型提供商</h3>
+            <ul id="model-list" class="model-list" aria-label="已添加的模型提供商"></ul>
+            <p id="model-empty" class="row-note model-empty">尚未添加模型提供商。添加后即可生成提要、归类，并在记忆库对话中回答。</p>
+            <button id="model-add" type="button" class="model-add" aria-expanded="false" aria-controls="ai-form"><span class="model-add-mark" aria-hidden="true">＋</span>添加模型提供商</button>
+            <p id="ai-status" class="settings-status" role="status" aria-live="polite"></p>
+            <form id="ai-form" class="model-form" hidden aria-labelledby="model-form-title">
+              <h4 id="model-form-title" class="sr-only" tabindex="-1">模型提供商设置</h4>
+              <div class="segmented model-tabs" role="radiogroup" aria-label="提供商类型">
+                <label class="segmented-option"><input type="radio" name="model-tab" value="catalog" checked><span>第三方模型提供商</span></label>
+                <label class="segmented-option"><input type="radio" name="model-tab" value="custom"><span>自定义模型 API</span></label>
+              </div>
+              <p id="model-tab-hint" class="row-hint model-tab-hint">从内置目录中选择 OpenAI、Kimi、通义千问等提供商，填入其 API 密钥即可使用。</p>
+              <div class="setting-block" id="model-provider-field">
+                <label class="block-label" for="ai-provider">提供商</label>
+                <select id="ai-provider"></select>
+              </div>
+              <div class="setting-block">
+                <div class="model-field-head"><label class="block-label" for="ai-key">API 密钥</label><button id="model-key-clear" type="button" class="model-key-clear" hidden>清除已保存密钥</button></div>
+                <input id="ai-key" type="password" placeholder="输入服务密钥" autocomplete="off" aria-describedby="ai-key-hint">
+                <p id="ai-key-hint" class="row-hint">密钥保存在本浏览器扩展的本地存储中，不跨设备同步；本地服务可留空。</p>
+              </div>
+              <details class="model-advanced">
+                <summary>自定义设置</summary>
+                <div class="setting-block"><label class="block-label" for="ai-endpoint">Chat Completions URL</label><input id="ai-endpoint" type="url" placeholder="https://…/v1/chat/completions" autocomplete="off"></div>
+                <div class="setting-block"><label class="block-label" for="ai-model">模型名称</label><input id="ai-model" placeholder="你的模型 ID" autocomplete="off"><p id="provider-hint" class="row-hint"></p><a id="provider-docs" class="provider-docs" target="_blank" rel="noopener noreferrer" hidden>查看官方接入说明 ↗</a></div>
+                <p class="row-hint">截图内容记忆会把图片发送给模型，请选择支持图片输入的模型；不支持时截图仍会保存在「截图记忆」合集。</p>
+              </details>
+              <p id="ai-test-status" class="settings-status" role="status" aria-live="polite"></p>
+              <div class="panel-actions model-form-actions"><button id="test-ai" type="button" class="button secondary">测试连接</button><button id="model-cancel" type="button" class="button secondary">取消</button><button class="button primary" id="save-ai" type="submit">保存</button></div>
+            </form>
+          </section>
+          <section class="settings-group" aria-labelledby="group-model-behavior">
+            <h3 id="group-model-behavior" class="sr-only">自动整理</h3>
+            <div class="model-card model-card-row">
+              <div class="row-copy"><label class="row-label" for="ai-enabled">保存后自动整理</label><p class="row-hint">开启后，新保存的网页文字或区域图像会发给模型，用于生成提要和归类。切换后立即生效。</p></div>
+              <span class="switch"><input id="ai-enabled" type="checkbox"></span>
+            </div>
+            <p class="row-note">同一新主题积累至少 3 条记忆才会自动建合集，关闭时仅生成本地提要。记忆库的 AI 对话默认使用这个模型，可在对话栏另选服务；发送时，问题与相关记忆文字（含备注）会传给所选服务。</p>
+          </section>
+        </section>
+        <section class="settings-panel" data-panel="shortcuts" aria-labelledby="panel-shortcuts-title" hidden>
+          <a class="panel-back" href="#" data-back>← 设置</a>
+          <header class="panel-head"><h2 id="panel-shortcuts-title" tabindex="-1">快捷键</h2></header>
+          <section class="settings-group" aria-labelledby="group-shortcuts">
+            <h3 id="group-shortcuts">当前快捷键</h3>
+            <div class="group-card" id="shortcut-list"></div>
+          </section>
+        </section>
+        <section class="settings-panel" data-panel="appearance" aria-labelledby="panel-appearance-title" hidden>
+          <a class="panel-back" href="#" data-back>← 设置</a>
+          <header class="panel-head"><h2 id="panel-appearance-title" tabindex="-1">外观</h2><p>记忆夹统一使用文件夹展示，修改后立即生效。</p></header>
+          <form id="appearance-form">
+            <section class="settings-group" aria-labelledby="group-collection-view">
+              <h3 id="group-collection-view">合集显示</h3>
+              <div class="group-card">
+                <div class="setting-block">
+                  <span class="block-label" id="collection-view-label">合集显示方式</span>
+                  <p id="collection-view-hint" class="row-hint">文件夹：每个合集是一个文件夹，显示记忆预览与数量；可拖动文件夹排序，未分类固定在最前。</p>
+                </div>
+                <p id="appearance-status" class="settings-status" role="status" aria-live="polite"></p>
+              </div>
+            </section>
+          </form>
+          <div class="panel-actions"><a class="button secondary" href="library.html">去记忆夹查看 ↗</a></div>
+        </section>
+      </div>
+    </div>
+  </main>
+  <script src="shared.js"></script><script src="favorite-sites.js"></script><script src="cover-image.js"></script><script src="sound.js"></script><script src="ai-presets.js"></script><script src="settings-nav.js"></script><script src="settings.js"></script><script src="appearance-settings.js"></script><script src="memory-shortcuts.js"></script><script src="shortcuts-settings.js"></script><script src="backup.js"></script><script src="data-settings.js"></script><script src="folder.js"></script><script src="folder-settings.js"></script><script src="site-settings.js"></script><script src="preview-refresh.js"></script>
+</body></html>

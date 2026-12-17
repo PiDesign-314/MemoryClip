@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>分享预览 · 记忆夹</title>
+  <link rel="icon" href="icons/icon16.png" type="image/png">
+  <link rel="stylesheet" href="ui.css">
+  <link rel="stylesheet" href="share.css">
+</head>
+<body>
+  <header class="share-header frosted-bar"><div>
+    <a id="back-detail" href="library.html" aria-label="返回记忆详情">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m11 5-7 7 7 7M4 12h16"/></svg>
+    </a>
+    <h1>分享预览</h1>
+  </div></header>
+  <main>
+    <p id="loading" role="status">正在读取记忆…</p>
+    <article class="share-card" id="share-card" hidden>
+      <div class="brand"><img class="brand-mark" src="icons/icon48.png" alt="">记忆夹</div>
+      <h2 id="card-title"></h2>
+      <p id="card-source" class="card-source" hidden></p>
+      <div id="card-analysis" class="card-analysis" hidden><h3 id="card-analysis-label">模型整理</h3><p id="card-summary"></p></div>
+      <img id="card-image" class="card-image" alt="保存的内容预览" hidden>
+    </article>
+  </main>
+  <footer class="share-toolbar" id="share-toolbar" hidden>
+    <p id="share-status" role="status"></p>
+    <textarea id="copy-fallback" readonly aria-label="待复制的内容" rows="2" hidden></textarea>
+    <div class="share-actions">
+      <button type="button" id="save" aria-haspopup="dialog">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-4-4 4 4 4-4M4 16v4h16v-4"/></svg>保存
+      </button>
+      <button type="button" id="copy-link">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m10 14 4-4m-6 1-2 2a4 4 0 0 0 6 6l2-2m-4-10 2-2a4 4 0 0 1 6 6l-2 2"/></svg>复制原文链接
+      </button>
+      <button type="button" id="system-share">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V3m-4 4 4-4 4 4M6 11H5a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-6a2 2 0 0 0-2-2h-1"/></svg>分享
+      </button>
+    </div>
+  </footer>
+  <dialog class="save-dialog" id="save-dialog" aria-labelledby="save-title">
+    <header><h2 id="save-title">保存或导出</h2><button type="button" id="close-save" aria-label="关闭">×</button></header>
+    <button id="save-image" type="button" disabled>保存分享图</button>
+    <a id="save-pdf">导出 PDF</a>
+    <a id="save-markdown">导出 Markdown</a>
+  </dialog>
+  <script src="shared.js"></script><script src="memory-text.js"></script><script src="detail-model.js"></script><script src="share.js"></script>
+</body>
+</html>

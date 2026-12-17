@@ -1,0 +1,42 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>记忆详情 · 记忆夹</title><link rel="icon" type="image/png" sizes="16x16" href="../extension/icons/icon16.png"><link rel="stylesheet" href="../extension/ui.css"><link rel="stylesheet" href="../extension/detail.css"><link rel="stylesheet" href="../extension/memory-card.css"></head>
+<body><header class="detail-topbar frosted-bar"><div><a class="toolbar-button back-link" href="library.html">← 全部记忆</a><a class="brand" href="library.html"><img class="brand-mark" src="../extension/icons/icon128.png" width="30" height="30" alt=""><span>记忆夹</span></a><a class="toolbar-button share-jump" href="#share">分享 / 导出</a></div></header>
+<main class="detail-layout" id="detail-layout" hidden>
+  <aside class="preview-panel" aria-label="内容预览"><div class="preview-heading"><span class="eyebrow" id="preview-eyebrow">LINK PREVIEW</span>
+      <div class="preview-mode" id="preview-mode" role="group" aria-label="预览方式" hidden>
+        <button type="button" data-mode="embed" aria-pressed="false">网页内嵌</button>
+        <button type="button" data-mode="card" aria-pressed="true">书签卡片</button>
+      </div>
+    </div>
+    <div class="web-embed" id="web-embed" hidden>
+      <iframe id="web-embed-frame" title="网页内嵌预览" loading="lazy" referrerpolicy="no-referrer" sandbox="allow-scripts allow-same-origin allow-forms allow-popups"></iframe>
+      <p class="web-embed-hint" id="web-embed-hint" hidden>站点可能不允许内嵌或需要登录，可切换到“书签卡片”。</p>
+    </div>
+    <div class="web-preview" id="web-preview" hidden>
+      <div class="web-preview-cover" id="web-preview-cover" hidden><img id="web-preview-image" alt="网页封面"></div>
+      <div class="web-preview-body">
+        <div class="web-preview-source"><img id="web-preview-icon" width="20" height="20" alt=""><span id="web-preview-host"></span></div>
+        <p class="web-preview-title" id="web-preview-title"></p>
+        <p class="web-preview-desc" id="web-preview-desc"></p>
+        <button id="preview-legacy" class="toolbar-button" type="button" hidden>查看旧版页面截图 ↗</button>
+        <p class="web-preview-hint" id="preview-legacy-hint" hidden>旧版保存的是整页截图；可在设置中“更新已有记忆的预览”，或在原网页再点“记住此页”。</p>
+      </div>
+    </div>
+    <button id="preview-enlarge" class="preview-enlarge" type="button" hidden><img id="preview-image" alt="保存时的网页内容"><span>放大预览 ↗</span></button>
+    <div class="preview-empty" id="preview-empty" hidden><svg width="48" height="48" viewBox="0 0 48 48" fill="none" aria-hidden="true"><rect x="6" y="8" width="36" height="32" rx="6" stroke="currentColor" stroke-width="1.5"/><circle cx="17" cy="19" r="3" stroke="currentColor" stroke-width="1.5"/><path d="m8 34 10-9 8 7 6-5 8 8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg><strong>预览暂不可用</strong></div>
+    <div class="preview-toolbar"><div class="preview-actions"><a id="open-source" class="button secondary" target="_blank" rel="noopener noreferrer">打开原网页 ↗</a></div></div>
+  </aside>
+  <article class="memory-article"><p class="eyebrow" id="memory-kind">PAGE MEMORY</p><h1 id="memory-title"></h1>
+    <div class="memory-meta"><span class="memory-media-icon" id="memory-media" role="img"></span><span class="site-chip"><span class="source-icon"><img id="source-logo" width="22" height="22" alt="" referrerpolicy="no-referrer" hidden></span><span id="memory-site"></span></span><time id="memory-time"></time></div>
+    <div class="collection-row"><div id="collection-tags"></div><label class="collection-label">整理到合集<select id="collection-select"><option value="">选择合集…</option></select></label></div>
+    <section class="article-section" aria-labelledby="summary-title"><div class="section-heading"><h2 id="summary-title">内容摘要</h2><span id="summary-origin" class="summary-kind"></span></div><p class="memory-summary" id="memory-summary"></p><ul id="memory-points" class="memory-points" hidden></ul><div id="memory-tags" class="memory-tags"></div><button id="analyze-memory" type="button" class="toolbar-button" hidden>模型整理</button><p id="ai-status" class="inline-status" role="status"></p></section>
+    <section class="article-section" aria-labelledby="content-title"><div class="section-heading"><h2 id="content-title">详情介绍</h2><span id="detail-origin" class="summary-kind"></span></div><div id="analysis-detail" class="analysis-detail"></div><details id="saved-content-section" class="saved-content-section"><summary>查看保存的原文</summary><div class="saved-content" id="saved-content"></div></details></section>
+    <section class="article-section" aria-labelledby="note-title"><div class="section-heading"><h2 id="note-title">个人备注</h2><span id="note-count" class="small-label">0 / 2000</span></div><label class="sr-only" for="memory-note">为这条记忆添加备注</label><textarea id="memory-note" rows="4" maxlength="2000" placeholder="写下为什么保存它，或下一步想做的事…"></textarea><div class="note-actions"><p id="note-status" class="inline-status" role="status" aria-live="polite"></p><button id="save-note" class="button secondary" type="button">保存备注</button></div></section>
+    <section class="article-section" aria-labelledby="related-title"><div class="section-heading"><h2 id="related-title">相关记忆</h2><span id="related-count" class="small-label"></span></div><div id="related-list" class="related-list"></div><button id="related-more" type="button" class="toolbar-button" aria-controls="related-list" aria-expanded="false" hidden></button><p id="related-empty" class="muted" hidden>暂时没有主题相近的记忆。继续收藏，让内容慢慢连接起来。</p></section>
+    <section class="article-section" id="share" aria-labelledby="share-title"><h2 id="share-title">分享这条记忆</h2><p class="muted">导出摘要和保存的内容。链接指向原网页，个人备注可在导出预览中选择包含。</p><div class="share-actions"><button id="export-pdf" type="button" class="button secondary">PDF</button><button id="export-markdown" type="button" class="button secondary">Markdown</button><button id="copy-link" type="button" class="button secondary">复制来源链接</button></div><p id="share-status" class="inline-status" role="status"></p><input id="copy-fallback" readonly aria-label="来源链接，可手动复制" hidden></section>
+    <footer class="memory-footer"><button id="delete-memory" class="toolbar-button delete-button" type="button">删除记忆</button></footer>
+  </article>
+</main>
+<div id="page-error" class="page-error" role="status">正在打开记忆…</div>
+<dialog id="preview-dialog"><div class="preview-dialog-head"><span id="preview-dialog-kind">保存时的可见内容</span><button id="close-preview" type="button" aria-label="关闭预览">×</button></div><img id="large-preview" alt="网页内容放大预览"></dialog>
+<script src="detail-fixture-data.js"></script><script src="detail-mock.js"></script><script src="../extension/shared.js"></script><script src="../extension/cover-image.js"></script><script src="../extension/cover-fetch.js"></script><script src="../extension/detail-model.js"></script><script src="../extension/memory-card.js"></script><script src="../extension/detail.js"></script><pre id="test-results" hidden>RUNNING</pre><script src="detail-fixture.js"></script></body></html>

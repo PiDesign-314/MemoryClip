@@ -1,0 +1,63 @@
+{
+  "manifest_version": 3,
+  "name": "记忆夹",
+  "version": "0.9.54",
+  "description": "夹住网页、截图和灵感，在记忆夹里整理和找回。",
+  "permissions": [
+    "storage",
+    "tabs",
+    "activeTab"
+  ],
+  "host_permissions": [
+    "<all_urls>"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_title": "记忆夹",
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "http://*/*",
+        "https://*/*"
+      ],
+      "js": [
+        "sound.js",
+        "memory-shortcuts.js",
+        "favorite-sites.js",
+        "xhs.js",
+        "favorite-detector.js",
+        "content.js"
+      ],
+      "css": [
+        "feedback.css"
+      ],
+      "run_at": "document_idle"
+    }
+  ],
+  "web_accessible_resources": [
+    {
+      "resources": [
+        "audio/shutter.mp3",
+        "audio/bottle.mp3"
+      ],
+      "matches": [
+        "http://*/*",
+        "https://*/*"
+      ]
+    }
+  ]
+}

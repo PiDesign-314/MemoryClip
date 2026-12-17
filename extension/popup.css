@@ -1,0 +1,9 @@
+.popup-page{width:340px;min-width:280px}
+.popup-shell{padding:26px 24px 20px}
+.popup-shell .eyebrow{margin:38px 0 6px}
+.popup-shell h1{font-size:32px;line-height:1.12;letter-spacing:-.035em;margin:0 0 22px;font-weight:600}
+.current-page{background:#fff;border-radius:12px;padding:14px 16px;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#56565b;margin-bottom:20px}
+.actions{display:grid;gap:10px}.actions .button{width:100%}
+.recovery[hidden]{display:none}
+.status{font-size:12px;line-height:1.4;min-height:18px;color:#39834a;margin:13px 0 0}.status.error{color:#c53129}
+.popup-footer{border-top:1px solid var(--line);margin-top:23px;padding-top:17px;text-align:center;font-size:14px}

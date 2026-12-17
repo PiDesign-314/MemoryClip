@@ -1,0 +1,145 @@
+#mi-memory-save-feedback {
+  all: initial;
+  box-sizing: border-box;
+  position: fixed;
+  z-index: 2147483647;
+  left: 50%;
+  bottom: max(28px, env(safe-area-inset-bottom));
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  min-width: 254px;
+  max-width: min(360px, calc(100vw - 32px));
+  padding: 12px 19px 12px 12px;
+  border: 1px solid rgba(0, 0, 0, .05);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, .96);
+  color: #1d1d1f;
+  box-shadow: 0 12px 36px rgba(0, 0, 0, .14);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  pointer-events: none;
+  animation: mi-memory-arrive .58s cubic-bezier(.18, .86, .28, 1.16) both;
+}
+
+#mi-memory-save-feedback *,
+#mi-memory-save-feedback *::before,
+#mi-memory-save-feedback *::after { box-sizing: border-box; }
+
+#mi-memory-save-feedback .mi-memory-mark {
+  position: relative;
+  display: grid;
+  place-items: center;
+  flex: 0 0 38px;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: #0071e3;
+  color: #fff;
+  font-size: 22px;
+  font-weight: 600;
+  line-height: 1;
+  animation: mi-memory-pop .7s cubic-bezier(.22, 1.7, .35, 1) both;
+}
+
+#mi-memory-save-feedback[data-kind="duplicate"] .mi-memory-mark {
+  background: #e9e9ec;
+  color: #1d1d1f;
+}
+
+#mi-memory-save-feedback[data-kind="error"] .mi-memory-mark {
+  background: #ff3b30;
+}
+
+#mi-memory-save-feedback .mi-memory-copy {
+  display: grid;
+  gap: 3px;
+  min-width: 0;
+}
+
+#mi-memory-save-feedback .mi-memory-copy strong {
+  color: #1d1d1f;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.25;
+}
+
+#mi-memory-save-feedback .mi-memory-copy small {
+  color: #6e6e73;
+  font-size: 11px;
+  font-weight: 400;
+  line-height: 1.3;
+}
+
+#mi-memory-save-feedback .mi-memory-sparkles {
+  position: absolute;
+  left: 30px;
+  top: 20px;
+  width: 0;
+  height: 0;
+}
+
+#mi-memory-save-feedback .mi-memory-sparkles i {
+  position: absolute;
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: #0071e3;
+  animation: mi-memory-spark .7s ease-out both;
+}
+
+#mi-memory-save-feedback .mi-memory-sparkles i:nth-child(1) { --dx: -17px; --dy: -24px; animation-delay: .12s; }
+#mi-memory-save-feedback .mi-memory-sparkles i:nth-child(2) { --dx: 3px; --dy: -30px; animation-delay: .18s; }
+#mi-memory-save-feedback .mi-memory-sparkles i:nth-child(3) { --dx: 22px; --dy: -14px; animation-delay: .24s; }
+#mi-memory-save-feedback:not([data-kind="success"]) .mi-memory-sparkles { display: none; }
+
+#mi-memory-save-feedback.mi-memory-leaving {
+  animation: mi-memory-leave .34s ease-in both;
+}
+
+/* A saved memory can be opened straight from the notice. */
+#mi-memory-save-feedback.mi-memory-openable {
+  pointer-events: auto;
+  cursor: pointer;
+}
+
+#mi-memory-save-feedback.mi-memory-openable:hover {
+  background: #fff;
+  box-shadow: 0 14px 40px rgba(0, 0, 0, .18);
+}
+
+#mi-memory-save-feedback.mi-memory-openable:focus-visible {
+  outline: 2px solid rgba(0, 113, 227, .6);
+  outline-offset: 3px;
+}
+
+@keyframes mi-memory-arrive {
+  from { opacity: 0; transform: translate(-50%, 24px) scale(.9); }
+  to { opacity: 1; transform: translate(-50%, 0) scale(1); }
+}
+
+@keyframes mi-memory-pop {
+  from { transform: scale(.35) rotate(-30deg); }
+  55% { transform: scale(1.18) rotate(5deg); }
+  to { transform: scale(1) rotate(0); }
+}
+
+@keyframes mi-memory-spark {
+  from { opacity: 0; transform: translate(0, 0) scale(.3); }
+  35% { opacity: 1; }
+  to { opacity: 0; transform: translate(var(--dx), var(--dy)) scale(1); }
+}
+
+@keyframes mi-memory-leave {
+  to { opacity: 0; transform: translate(-50%, 10px) scale(.96); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #mi-memory-save-feedback,
+  #mi-memory-save-feedback .mi-memory-mark,
+  #mi-memory-save-feedback .mi-memory-sparkles i,
+  #mi-memory-save-feedback.mi-memory-leaving {
+    animation: none;
+  }
+}

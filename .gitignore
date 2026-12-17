@@ -1,0 +1,25 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Build outputs (packages are attached to GitHub Releases)
+dist/
+
+# Local QA captures and browser profiles
+*.log
+tests/*-result.html
+tests/*-stderr.log
+.preview/
+.qa/
+
+# Local scratch
+.tmp/
+*.tmp
+
+# OS
+Thumbs.db
+desktop.ini
+.DS_Store
+__MACOSX/

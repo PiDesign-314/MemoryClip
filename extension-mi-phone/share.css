@@ -1,0 +1,31 @@
+[hidden] { display: none !important; }
+body { min-height: 100dvh; }
+.share-header { position: sticky; top: 0; z-index: 2; }
+.share-header > div { max-width: 670px; margin: auto; padding: max(8px, env(safe-area-inset-top)) 16px 8px; display: flex; align-items: center; gap: 12px; }
+.share-header a { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 14px; color: var(--ink); background: var(--card); }
+.share-header h1 { font-size: 20px; margin: 0; }
+main { max-width: 670px; margin: 18px auto 24px; padding: 0 16px; min-height: calc(100dvh - 185px); }
+.share-card { background: var(--card); border: 1px solid var(--line); border-radius: 20px; box-shadow: var(--shadow); padding: clamp(18px, 5vw, 42px); overflow-wrap: anywhere; }
+.share-card .brand { color: #005fbf; gap: 8px; }
+.share-card .brand-mark { width: 28px; height: 28px; }
+.share-card h2 { margin: 21px 0 10px; font-size: clamp(23px, 5.8vw, 38px); line-height: 1.25; letter-spacing: -.02em; }
+.card-source { color: #56565b; font-size: 14px; margin: 0; }
+.card-analysis { margin-top: 22px; border-left: 3px solid #0071e3; padding-left: 13px; }
+.card-analysis h3 { color: #005fbf; font-size: 13px; margin: 0 0 7px; }
+.card-analysis p { margin: 0; font-size: 16px; line-height: 1.7; }
+.card-image { margin-top: 20px; display: block; width: 100%; max-height: 410px; object-fit: contain; background: var(--canvas); border-radius: 13px; }
+.share-toolbar { position: sticky; bottom: 0; max-width: 670px; margin: auto; padding: 8px 12px calc(8px + env(safe-area-inset-bottom)); background: rgba(245,245,247,.96); }
+.share-actions { padding: 6px; background: var(--card); border: 1px solid var(--line); border-radius: 18px; box-shadow: var(--shadow); display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 8px; }
+.share-actions button { min-height: 52px; color: var(--ink); border: 0; border-radius: 12px; background: transparent; display: grid; align-content: center; justify-items: center; gap: 4px; font-size: 13px; padding: 5px 2px; }
+.share-actions button:last-child { color: #005fbf; background: #edf5ff; }
+.share-actions button:hover:not(:disabled) { background: var(--canvas); }
+.share-actions svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+#share-status { margin: 0 6px 7px; color: #424248; font-size: 13px; line-height: 1.4; }
+#share-status:empty { display: none; }
+#copy-fallback { display: block; width: 100%; margin-bottom: 8px; padding: 8px; color: var(--ink); border: 1px solid var(--line); border-radius: 9px; }
+.save-dialog { width: min(360px, calc(100% - 24px)); padding: 16px; color: var(--ink); background: var(--card); border: 1px solid var(--line); border-radius: 18px; }
+.save-dialog::backdrop { background: #1d1d1f66; }
+.save-dialog header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
+.save-dialog h2 { font-size: 18px; margin: 0; }
+.save-dialog header button { width: 44px; min-height: 44px; border: 0; background: var(--canvas); border-radius: 12px; font-size: 22px; }
+.save-dialog > a, .save-dialog > button { display: flex; align-items: center; min-height: 48px; width: 100%; margin: 8px 0; padding: 10px 12px; border: 0; border-radius: 10px; color: var(--ink); background: var(--canvas); text-decoration: none; }

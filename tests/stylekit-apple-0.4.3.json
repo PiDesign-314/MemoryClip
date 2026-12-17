@@ -1,0 +1,19 @@
+{
+  "slug": "apple-style",
+  "ok": true,
+  "status": "pass",
+  "coverage": {
+    "classAttributes": 27,
+    "dynamicAttributes": 0,
+    "requiredScope": "file"
+  },
+  "warnings": [],
+  "violations": [],
+  "missingRequired": [],
+  "checkedClasses": 29,
+  "ruleSources": [
+    "tokens"
+  ],
+  "origin": "live",
+  "contentSource": "static"
+}

@@ -1,0 +1,21 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>记忆提示交互</title>
+<pre id="results">RUNNING</pre>
+<script>
+  window.__sent = [];
+  window.chrome = {
+    runtime: {
+      onMessage: { addListener: listener => { window.__listener = listener; } },
+      sendMessage: (data, callback) => { window.__sent.push(data); callback({ ok: true }); }
+    },
+    storage: {
+      local: { get: (keys, callback) => callback({ favoriteSettings: { syncUncollect: false } }) },
+      onChanged: { addListener() {} }
+    }
+  };
+  window.MemorySound = { createPlayer: () => ({ play: async () => true, prime() {} }) };
+  window.MemoryXhs = { install: () => () => {} };
+</script>
+<script src="../extension/content.js"></script>
+<script src="feedback-fixture.js"></script>
